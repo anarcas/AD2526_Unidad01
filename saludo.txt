@@ -1,2 +1,2 @@
-Línea 1 pregunta: Hola qué tal, cómo estás?
-Linea 2 responde: Hola, bien gracias!!
+[21/03/2026 09:32:03] - Línea 1 pregunta: Hola qué tal, cómo estás?
+[21/03/2026 09:32:03] - Linea 2 responde: Hola, bien gracias!!

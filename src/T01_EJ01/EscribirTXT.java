@@ -8,6 +8,8 @@ import java.io.BufferedWriter;
 import java.io.FileNotFoundException;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 
 /**
  *
@@ -21,8 +23,16 @@ public class EscribirTXT {
     public static void main(String[] args) {
         // TODO code application logic here
         String archivo = "saludo.txt";
-        String pregunta = "Línea 1 pregunta: Hola qué tal, cómo estás?";
-        String respuesta = "Linea 2 responde: Hola, bien gracias!!";
+        
+        // Obtenemos la fecha y hora actual
+        LocalDateTime ahora = LocalDateTime.now();
+        DateTimeFormatter formato = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss");
+        String fechaFormateada = ahora.format(formato);
+        
+        String pregunta = "[" + fechaFormateada + "] - Línea 1 pregunta: Hola qué tal, cómo estás?";
+        String respuesta = "[" + fechaFormateada + "] - Linea 2 responde: Hola, bien gracias!!";
+        
+        // new FileWriter(archivo, true) para añadir contenido a partir de la última línea
 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(archivo))) {
             
@@ -32,6 +42,10 @@ public class EscribirTXT {
             bw.newLine();
             // Segunda línea
             bw.write(respuesta);
+            // Salto de línea o salto de carro en caso de seguir añadiendo contenido a partir de la última línea
+            //bw.newLine();
+            
+            System.out.println("Escritura completada con éxito.");
 
         } catch (FileNotFoundException e1) {
             System.out.println(e1.getMessage());
